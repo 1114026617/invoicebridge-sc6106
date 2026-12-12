@@ -1,0 +1,203 @@
+{
+  "version": "supplier-score-v1",
+  "model_sha256": "87db587e5b305c99fef3634b7004bf2373fdc4903009d77792a121642aae0ac8",
+  "type": "logistic_regression",
+  "target": "supplier repayment default during invoice advance term",
+  "intercept": -2.4917050957108757,
+  "features": [
+    {
+      "name": "monthly_revenue_usd",
+      "label": "Monthly business revenue",
+      "description": "USD per month",
+      "transform": "log1p",
+      "binary": false,
+      "min": 1000,
+      "max": 200000,
+      "mean": 10.236555826674339,
+      "std": 0.6899172176682064,
+      "coef": -0.3244300273644557
+    },
+    {
+      "name": "revenue_volatility",
+      "label": "Revenue volatility",
+      "description": "0 stable, 1 highly volatile",
+      "transform": "none",
+      "binary": false,
+      "min": 0,
+      "max": 1,
+      "mean": 0.36459821428571504,
+      "std": 0.17596544708618353,
+      "coef": 0.3094835243728788
+    },
+    {
+      "name": "business_years",
+      "label": "Years in operation",
+      "description": "years",
+      "transform": "none",
+      "binary": false,
+      "min": 0,
+      "max": 40,
+      "mean": 6.156901785714306,
+      "std": 4.186004599640537,
+      "coef": -0.1737470404391085
+    },
+    {
+      "name": "paid_invoices_12m",
+      "label": "Paid invoices in 12 months",
+      "description": "count",
+      "transform": "log1p",
+      "binary": false,
+      "min": 0,
+      "max": 200,
+      "mean": 3.112218396517529,
+      "std": 0.26562284653752183,
+      "coef": -0.07593246096772578
+    },
+    {
+      "name": "buyer_relationship_months",
+      "label": "Buyer relationship",
+      "description": "months",
+      "transform": "none",
+      "binary": false,
+      "min": 0,
+      "max": 120,
+      "mean": 29.494464285714287,
+      "std": 20.942859456459285,
+      "coef": -0.21788783814310744
+    },
+    {
+      "name": "debt_service_ratio",
+      "label": "Debt service / revenue",
+      "description": "ratio",
+      "transform": "none",
+      "binary": false,
+      "min": 0,
+      "max": 1.5,
+      "mean": 0.33227410714285704,
+      "std": 0.20352065937846286,
+      "coef": 0.3502997907851477
+    },
+    {
+      "name": "active_buyers",
+      "label": "Active buyers",
+      "description": "count",
+      "transform": "none",
+      "binary": false,
+      "min": 1,
+      "max": 30,
+      "mean": 5.001785714285714,
+      "std": 2.0082411522299353,
+      "coef": -0.15232315504420926
+    },
+    {
+      "name": "verified_purchase_order",
+      "label": "Verified purchase order",
+      "description": "1 yes, 0 no",
+      "transform": "none",
+      "binary": true,
+      "min": 0,
+      "max": 1,
+      "mean": 0.543125,
+      "std": 0.49813676272187507,
+      "coef": -0.1963738993665845
+    }
+  ],
+  "scaling": {
+    "base_score": 620,
+    "base_odds": 15,
+    "pdo": 80,
+    "min_score": 300,
+    "max_score": 900,
+    "factor": 115.41560327111708,
+    "offset": 307.4487523513185
+  },
+  "tier_min_scores": [
+    0,
+    450,
+    600,
+    750
+  ],
+  "metrics": {
+    "auc": 0.6569,
+    "ks": 0.2253,
+    "brier": 0.0746,
+    "data": "synthetic"
+  },
+  "test_vectors": [
+    {
+      "input": {
+        "monthly_revenue_usd": 15466.0,
+        "revenue_volatility": 0.43,
+        "business_years": 9.0,
+        "paid_invoices_12m": 17.0,
+        "buyer_relationship_months": 27.0,
+        "debt_service_ratio": 0.21,
+        "active_buyers": 7.0,
+        "verified_purchase_order": 1.0
+      },
+      "pd": 0.0647696305,
+      "score": 616,
+      "raw_score": 615.603341
+    },
+    {
+      "input": {
+        "monthly_revenue_usd": 18352.0,
+        "revenue_volatility": 0.49,
+        "business_years": 10.2,
+        "paid_invoices_12m": 27.0,
+        "buyer_relationship_months": 12.0,
+        "debt_service_ratio": 0.2,
+        "active_buyers": 2.0,
+        "verified_purchase_order": 1.0
+      },
+      "pd": 0.0908829078,
+      "score": 573,
+      "raw_score": 573.23957
+    },
+    {
+      "input": {
+        "monthly_revenue_usd": 31016.0,
+        "revenue_volatility": 0.19,
+        "business_years": 10.4,
+        "paid_invoices_12m": 14.0,
+        "buyer_relationship_months": 15.0,
+        "debt_service_ratio": 0.19,
+        "active_buyers": 1.0,
+        "verified_purchase_order": 1.0
+      },
+      "pd": 0.0531640499,
+      "score": 640,
+      "raw_score": 639.816078
+    },
+    {
+      "input": {
+        "monthly_revenue_usd": 42331.0,
+        "revenue_volatility": 0.44,
+        "business_years": 8.4,
+        "paid_invoices_12m": 21.0,
+        "buyer_relationship_months": 14.0,
+        "debt_service_ratio": 0.86,
+        "active_buyers": 5.0,
+        "verified_purchase_order": 1.0
+      },
+      "pd": 0.1477247439,
+      "score": 510,
+      "raw_score": 509.721388
+    },
+    {
+      "input": {
+        "monthly_revenue_usd": 31751.0,
+        "revenue_volatility": 0.35,
+        "business_years": 25.3,
+        "paid_invoices_12m": 25.0,
+        "buyer_relationship_months": 3.0,
+        "debt_service_ratio": 0.13,
+        "active_buyers": 4.0,
+        "verified_purchase_order": 1.0
+      },
+      "pd": 0.026830646,
+      "score": 722,
+      "raw_score": 721.907728
+    }
+  ]
+}
